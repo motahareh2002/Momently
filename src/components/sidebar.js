@@ -18,7 +18,7 @@ export function renderSiderbar() {
                 <i data-lucide="layout-dashboard"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="#dashboard" class="flex items-center gap-3 py-5">
+            <a href="#AllTasks" class="flex items-center gap-3 py-5">
                 <i data-lucide="list-checks"></i>
                 <span>Tasks</span>
             </a>
