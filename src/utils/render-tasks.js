@@ -7,7 +7,7 @@ export function renderTasks(tasks) {
             <span class="${task?.isComplete ? 'line-through' : ""}">${task?.titleTask}</span>
            </div>
            <div>
-             <span>09:00</span>
+             <span></span>
               <span 
                 class="${task?.Prority == "High" ? "text-[#b94d4d] bg-[#f5dada]" : 
                     task?.Prority == "Low" ? "text-[#64805d] bg-[#dce8d8]" :

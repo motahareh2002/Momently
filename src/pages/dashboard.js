@@ -1,6 +1,4 @@
-import { renderHeader } from "../components/header";
-import { renderSiderbar } from "../components/sidebar";
-import { renderModal } from "../components/modal";
+ import { renderTasks } from "../utils/render-tasks";
 import gift from "../assets/image/gift.png";
 
 
@@ -8,7 +6,7 @@ export function renderDashboardContent(){
     return`
         <section class="p-6 flex flex-col items-start md:flex-row  md:justify-between md:items-center"> 
                         <div>
-                            <h1 class="text-2xl font-bold text-forest">    
+                            <h1 class="text-3xl font-bold text-forest">    
                             Good Morning Moti
                         </h1>
                         <h6 class="my-7">Let's make today productive</h6> 
@@ -62,19 +60,140 @@ export function renderDashboardContent(){
                 </div>
     `
 }
-export function renderDashboard() {
-  return ` 
-        <div class="min-h-screen flex bg-cream">
-            ${renderSiderbar()}
-            <main class="flex-1 ">
-                ${renderHeader()}
-                <div id="page-content">
-                    ${renderDashboardContent()}
-                </div>
-                ${renderModal()}
-                </main>
-        </div>
-    `;
+
+
+
+export function initDashboard() {
+
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+  const newTask = document.querySelector("#newTask");
+  const taskList = document.querySelector("#taskList");
+
+  const modalTask = document.querySelector("#modalTask");
+  const closeModal = document.querySelector("#closeModal");
+
+  const titleTask = document.querySelector("#titleTask");
+  const detailsTask = document.querySelector("#detailsTask");
+  const Prority = document.querySelector("#Prority");
+  const categoryTask = document.querySelector("#categoryTask");
+  const createTask = document.querySelector("#createTask");
+
+  const totalTasks = document.querySelector("#totalTasks");
+  const completedTasks = document.querySelector("#completedTasks");
+  const pendingTasks = document.querySelector("#pendingTasks");
+
+
+  // Update statistics
+  function updateStats() {
+
+    const completed = tasks.filter(task => task.isComplete).length;
+
+    totalTasks.textContent = tasks.length;
+    completedTasks.textContent = completed;
+    pendingTasks.textContent = tasks.length - completed;
+
+  }
+
+
+  // Save tasks
+  function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+
+
+  // Render dashboard tasks
+  function updateTaskList() {
+    taskList.innerHTML = renderTasks(tasks.slice(-4).reverse());
+  }
+  // Initial render
+  updateStats();
+  updateTaskList();
+
+
+  // Open modal
+  newTask.addEventListener("click", () => {
+    modalTask.classList.remove("hidden");
+    modalTask.classList.add("flex");
+  });
+
+
+  // Close modal
+  closeModal.addEventListener("click", () => {
+    modalTask.classList.add("hidden");
+    modalTask.classList.remove("flex");
+  });
+
+
+  // Close modal by clicking outside
+  modalTask.addEventListener("click", (e) => {
+    if (e.target === modalTask) {
+      modalTask.classList.add("hidden");
+      modalTask.classList.remove("flex");
+    }
+  });
+
+
+  // Create new task
+  createTask.addEventListener("click", (e) => {
+
+    e.preventDefault();
+
+    if (
+      titleTask.value.trim() &&
+      detailsTask.value.trim() &&
+      Prority.value.trim() &&
+      categoryTask.value.trim()
+    ) {
+
+      tasks.push({
+        id: crypto.randomUUID(),
+        titleTask: titleTask.value.trim(),
+        detailsTask: detailsTask.value.trim(),
+        Prority: Prority.value,
+        categoryTask: categoryTask.value,
+        isComplete: false,
+      });
+
+      saveTasks();
+
+      updateStats();
+      updateTaskList();
+
+      modalTask.classList.add("hidden");
+      modalTask.classList.remove("flex");
+
+      titleTask.value = "";
+      detailsTask.value = "";
+      categoryTask.value = "";
+
+    } else {
+      alert("Please complete form");
+    }
+
+  });
+
+
+  // Toggle task completion
+  taskList.addEventListener("click", (e) => {
+
+    const clickedElement = e.target.closest("[data-id]");
+
+    if (!clickedElement) return;
+
+    const task = tasks.find(
+      task => task.id === clickedElement.dataset.id
+    );
+
+    if (!task) return;
+
+    task.isComplete = !task.isComplete;
+
+    saveTasks();
+
+    updateStats();
+    updateTaskList();
+
+  });
+
 }
-
-
