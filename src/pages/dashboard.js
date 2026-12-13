@@ -7,7 +7,7 @@ export function renderDashboardContent(){
         <section class="p-6 flex flex-col items-start md:flex-row  md:justify-between md:items-center"> 
                         <div>
                             <h1 class="text-3xl font-bold text-forest">    
-                            Good Morning Moti
+                            Good Morning Motahareh
                         </h1>
                         <h6 class="my-7">Let's make today productive</h6> 
                         </div>
@@ -145,7 +145,7 @@ export function initDashboard() {
       Prority.value.trim() &&
       categoryTask.value.trim()
     ) {
-
+      tasks = JSON.parse(localStorage.getItem("tasks")) || []
       tasks.push({
         id: crypto.randomUUID(),
         titleTask: titleTask.value.trim(),
@@ -154,7 +154,7 @@ export function initDashboard() {
         categoryTask: categoryTask.value,
         isComplete: false,
       });
-
+      location.reload()
       saveTasks();
 
       updateStats();
@@ -167,9 +167,10 @@ export function initDashboard() {
       detailsTask.value = "";
       categoryTask.value = "";
 
-    } else {
-      alert("Please complete form");
     }
+    //  else {
+    //   alert("Please complete form");
+    // }
 
   });
 

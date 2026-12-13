@@ -1,6 +1,6 @@
 export function renderSiderbar() {
   return ` 
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64
+        <aside id="sidebar" class="fixed  inset-y-0 left-0 z-50 w-64
   bg-forest text-cream p-5
   -translate-x-full transition-transform duration-300
   md:translate-x-0 md:static">
