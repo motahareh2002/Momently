@@ -22,7 +22,7 @@ export function renderSiderbar() {
                 <i data-lucide="list-checks"></i>
                 <span>Tasks</span>
             </a>
-            <a href="#dashboard" class="flex items-center gap-3 py-5">
+            <a href="#date" class="flex items-center gap-3 py-5">
                 <i data-lucide="calendar-days"></i>
                 <span>Date</span>
             </a>

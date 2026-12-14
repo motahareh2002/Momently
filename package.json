@@ -13,7 +13,9 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "fullcalendar": "^7.1.5",
     "lucide": "^1.90.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "temporal-polyfill": "^1.0.9"
   }
 }

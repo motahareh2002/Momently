@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { createIcons, icons } from "lucide";
-
+import { renderDate,initDate } from "./pages/date";
 import { renderAllTasks,initAllTasks } from "./pages/AllTasks";
 import {
   renderDashboardContent,
@@ -33,7 +33,12 @@ function showAllTasks() {
   createIcons({ icons });
   initAllTasks()
 }
+function showDate(){
+  pageContent.innerHTML = renderDate();
 
+  createIcons({ icons });
+  initDate()
+}
 // Initial page
 showDashboard();
 
@@ -66,5 +71,10 @@ document.addEventListener("click", (e) => {
   if (href === "#dashboard") {
     e.preventDefault();
     showDashboard();
+  }
+
+  if(href === "#date"){
+    e.preventDefault()
+    showDate()
   }
 });

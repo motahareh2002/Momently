@@ -4,7 +4,7 @@ export function renderModal() {
             <div class="mx-6 bg-white p-3 m-10 rounded-2xl md:w-1/4 ">
                 <div class="text-sm flex items-center justify-between">
                 <div class="flex flex-col">
-                    <span>Add New Task</span>
+                    <span class="text-2xl">Add New Task</span>
                     <p class="text-[0.5rem] text-gray-400 mt-2">
                         Create a new task and stay orgonized
                     </p>
@@ -30,6 +30,7 @@ export function renderModal() {
                         id="detailsTask"
                         class="p-2 border outline-none border-gray-400 focus:border-sage rounded-xl mt-2"></textarea>
                 </div>
+                
                 <div class="flex justify-between">
                     <div class="flex flex-col text-xs w-[50%]">
                         <label for="" class="text-gray-500">Prority</label> 
