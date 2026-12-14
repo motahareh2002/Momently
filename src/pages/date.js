@@ -33,9 +33,30 @@ export function initDate() {
   const title = document.querySelector("#title");
   const details = document.querySelector("#details");
   const date = document.querySelector("#date");
-  const priority = document.querySelector("#priority");
+  const priority = document.querySelector(".priority");
   const category = document.querySelector("#category");
-  const detailsEvent = document.querySelector("#detailevents");
+  const detailsEvent = document.querySelector("#detailevents"); 
+
+
+
+  // closeModalDetailsEvent 
+const closeModalDetailsEvent = document.querySelector("#closeModalDetailsEvent")
+const detailevents = document.querySelector("#detailevents")
+const closeDetailsEvent = ()=>{
+  detailevents.classList.add("hidden")
+  detailevents.classList.remove("flex") 
+  
+}
+closeModalDetailsEvent.addEventListener("click",closeDetailsEvent)
+document.querySelector("#closeDetailsEvent").addEventListener("click",closeDetailsEvent)
+detailevents.addEventListener("click", (e) => {
+    if (e.target === detailevents) {
+      closeDetailsEvent()
+    }
+  });
+
+
+
   // priority
   function getEventColor(p) {
     if (p === "High") return "#b94d4d";
@@ -91,6 +112,8 @@ export function initDate() {
       console.log(info.event.title);
       
     },
+    height : 400 ,
+    aspectRatio : 1.8
   });
 
   calendar.render();

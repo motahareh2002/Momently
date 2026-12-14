@@ -16,3 +16,12 @@
 .fc-monarch-y37 {
     background-color: #87977D !important;
 }
+
+
+@media (min-width : 1024px) {
+    #calendar{
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+}
