@@ -4,7 +4,7 @@ import gift from "../assets/image/gift.png";
 
 export function renderDashboardContent(){
     return`
-        <section class="p-6 flex flex-col items-start md:flex-row  md:justify-between md:items-center"> 
+                <section class="p-6 flex flex-col items-start md:flex-row  md:justify-between md:items-center"> 
                         <div>
                             <h1 class="text-3xl font-bold text-forest">    
                             Good Morning Motahareh

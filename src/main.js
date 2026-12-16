@@ -1,13 +1,10 @@
 import "./style.css";
 
 import { createIcons, icons } from "lucide";
-import { renderDate,initDate } from "./pages/date";
-import { renderAllTasks,initAllTasks } from "./pages/AllTasks";
-import {
-  renderDashboardContent,
-  initDashboard
-} from "./pages/dashboard";
-
+import { renderDate, initDate } from "./pages/date";
+import { renderAllTasks, initAllTasks } from "./pages/AllTasks";
+import { renderDashboardContent, initDashboard } from "./pages/dashboard";
+import { renderEvents, initEvents } from "./pages/events";
 import { renderDefaultPages } from "./components/defaultPages";
 
 // Render default layout
@@ -31,29 +28,37 @@ function showAllTasks() {
   pageContent.innerHTML = renderAllTasks(tasks.reverse());
 
   createIcons({ icons });
-  initAllTasks()
+  initAllTasks();
 }
-function showDate(){
+function showDate() {
   pageContent.innerHTML = renderDate();
 
   createIcons({ icons });
-  initDate()
+  initDate();
 }
-// Initial page
-showDashboard();
 
+function showEvents(){
+  const events = JSON.parse(localStorage.getItem("events")) || [];
+  pageContent.innerHTML = renderEvents(events);
+
+  createIcons({ icons });
+  initEvents();
+}
+
+
+
+
+// Initial page
+showDashboard(); 
 // Handle navigation and sidebar
 document.addEventListener("click", (e) => {
-
   // Sidebar toggle
   if (e.target.closest("#menu-toggle")) {
-    document.querySelector("#sidebar")
-      .classList.toggle("-translate-x-full");
+    document.querySelector("#sidebar").classList.toggle("-translate-x-full");
   }
 
   if (e.target.closest("#closeSide")) {
-    document.querySelector("#sidebar")
-      .classList.toggle("-translate-x-full");
+    document.querySelector("#sidebar").classList.toggle("-translate-x-full");
   }
 
   // Navigation links
@@ -73,8 +78,13 @@ document.addEventListener("click", (e) => {
     showDashboard();
   }
 
-  if(href === "#date"){
-    e.preventDefault()
-    showDate()
+  if (href === "#date") {
+    e.preventDefault();
+    showDate();
+  }
+  if (href === "#events") {
+    e.preventDefault();
+    showEvents();
   }
 });
+
