@@ -1,5 +1,6 @@
 import { renderModalEvents } from "../components/modalEvents";
 import { renderShowEvents } from "../components/showEvents";
+import { createIcons, icons } from "lucide";
 export function renderEvents(events) {
   return `
             <div>
@@ -15,7 +16,7 @@ export function renderEvents(events) {
                             <span>Add Event</span>
                         </button>
                 </section> 
-                <div class="grid md:grid-cols-3 gap-10 m-6"  id="allEventList">
+                <div class="grid lg:grid-cols-2 gap-10 m-6"  id="allEventList">
                     ${renderShowEvents(events)}
                 </div>
             </div>
@@ -31,6 +32,13 @@ export function initEvents() {
   const addNewEvent = document.querySelector("#newEvent");
   const addNEvent = document.querySelector("#addNewEvent");
   const modalEvent = document.querySelector("#modalEvent");
+  const allEventList = document.querySelector("#allEventList");
+  const titleEvent = document.querySelector("#titleEvent");
+  const detailsEvent = document.querySelector("#detailsEvent");
+  const dateEvent = document.querySelector("#dateEvent");
+  const ProrityEvent = document.querySelector("#ProrityEvent");
+  const catgoryEvent = document.querySelector("#catgoryEvent");
+  let editEventId = null;
   addNewEvent.addEventListener("click", () => {
     modalEvent.classList.remove("hidden");
     modalEvent.classList.add("flex");
@@ -56,22 +64,36 @@ export function initEvents() {
   }
   addNEvent.addEventListener("click", (e) => {
     e.preventDefault();
-    const titleEvent = document.querySelector("#titleEvent");
-    const detailsEvent = document.querySelector("#detailsEvent");
-    const dateEvent = document.querySelector("#dateEvent");
-    const ProrityEvent = document.querySelector("#ProrityEvent");
-    const catgoryEvent = document.querySelector("#catgoryEvent");
-    events = JSON.parse(localStorage.getItem("events")) || [];
-    events.push({
-      id: Date.now(),
-      titleEvent: titleEvent.value,
-      detailsEvent: detailsEvent.value,
-      dateEvent: dateEvent.value,
-      ProrityEvent: ProrityEvent.value,
-      catgoryEvent: catgoryEvent.value,
-    });
-    saveEvents();  
-    document.querySelector("#allEventList").innerHTML = renderShowEvents(JSON.parse(localStorage.getItem("events")))
+
+    events = JSON.parse(localStorage.getItem("events")) || []; 
+     if (editEventId) {
+      events = events.map((event) => {
+        if (event?.id == editEventId) {
+          return {
+            ...event,
+            titleEvent: titleEvent.value,
+            detailsEvent: detailsEvent.value,
+            dateEvent: dateEvent.value,
+            ProrityEvent: ProrityEvent.value,
+            catgoryEvent: catgoryEvent.value,
+          };
+        } 
+        return event
+      });
+    } else {
+      events.push({
+        id: Date.now(),
+        titleEvent: titleEvent.value,
+        detailsEvent: detailsEvent.value,
+        dateEvent: dateEvent.value,
+        ProrityEvent: ProrityEvent.value,
+        catgoryEvent: catgoryEvent.value,
+      });
+    }
+    saveEvents();
+    document.querySelector("#allEventList").innerHTML = renderShowEvents(
+      JSON.parse(localStorage.getItem("events")),
+    );
     titleEvent.value = "";
     detailsEvent.value = "";
     dateEvent.value = "";
@@ -79,5 +101,30 @@ export function initEvents() {
     catgoryEvent.value = "";
     modalEvent.classList.add("hidden");
     modalEvent.classList.remove("flex");
+    editEventId = null
+    createIcons({ icons }); 
+  });
+
+  // Edit Event
+  allEventList.addEventListener("click", (e) => {
+    e.preventDefault();
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+
+    const editEventBtn = e.target.closest(".editEventBtn");
+    if (!editEventBtn) return;
+    const eventElement = editEventBtn.closest("[data-event]");
+    const eventId = eventElement.dataset.event;
+    editEventId = eventId;
+    const editEvent = events.find((e) => {
+      return e?.id == eventId;
+    });
+    modalEvent.classList.add("flex");
+    modalEvent.classList.remove("hidden");
+    titleEvent.value = editEvent?.titleEvent;
+    detailsEvent.value = editEvent?.detailsEvent;
+    dateEvent.value = editEvent?.dateEvent;
+    ProrityEvent.value = editEvent?.ProrityEvent;
+    catgoryEvent.value = editEvent?.catgoryEvent;  
+    createIcons({ icons }); 
   });
 }
