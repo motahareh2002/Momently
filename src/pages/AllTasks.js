@@ -118,7 +118,7 @@ allTaskList.addEventListener("click",(e)=>{
     allTaskList.innerHTML = renderAllTask(tasks.slice().reverse())
 
     createIcons({ icons });
-    // location.reload()
+    location.reload()
 })
  
 

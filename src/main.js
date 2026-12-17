@@ -49,7 +49,8 @@ function showEvents(){
 
 
 // Initial page
-showDashboard(); 
+// showDashboard(); 
+showEvents()
 // Handle navigation and sidebar
 document.addEventListener("click", (e) => {
   // Sidebar toggle

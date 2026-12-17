@@ -65,8 +65,8 @@ export function initEvents() {
   addNEvent.addEventListener("click", (e) => {
     e.preventDefault();
 
-    events = JSON.parse(localStorage.getItem("events")) || []; 
-     if (editEventId) {
+    events = JSON.parse(localStorage.getItem("events")) || [];
+    if (editEventId) {
       events = events.map((event) => {
         if (event?.id == editEventId) {
           return {
@@ -77,8 +77,8 @@ export function initEvents() {
             ProrityEvent: ProrityEvent.value,
             catgoryEvent: catgoryEvent.value,
           };
-        } 
-        return event
+        }
+        return event;
       });
     } else {
       events.push({
@@ -101,8 +101,8 @@ export function initEvents() {
     catgoryEvent.value = "";
     modalEvent.classList.add("hidden");
     modalEvent.classList.remove("flex");
-    editEventId = null
-    createIcons({ icons }); 
+    editEventId = null;
+    createIcons({ icons });
   });
 
   // Edit Event
@@ -124,7 +124,31 @@ export function initEvents() {
     detailsEvent.value = editEvent?.detailsEvent;
     dateEvent.value = editEvent?.dateEvent;
     ProrityEvent.value = editEvent?.ProrityEvent;
-    catgoryEvent.value = editEvent?.catgoryEvent;  
-    createIcons({ icons }); 
+    catgoryEvent.value = editEvent?.catgoryEvent;
+    createIcons({ icons });
+  });
+
+  // delete Event
+  allEventList.addEventListener("click", (e) => {
+    e.preventDefault();
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+
+    const deleteEventBtn = e.target.closest(".deleteEventBtn");
+    if (!deleteEventBtn) return;
+    const eventElement = deleteEventBtn.closest("[data-event]");
+    const eventId = eventElement.dataset.event;
+    const taskRemove = events.findIndex((t) => {
+      t?.id === eventId;
+    });
+    events.splice(taskRemove, 1);
+    localStorage.getItem("events");
+    localStorage.setItem("events", JSON.stringify(events));
+
+    allEventList.innerHTML = renderEvents(events.slice().reverse());
+
+    createIcons({ icons });
+    location.reload();
+    console.log();
+    
   });
 }

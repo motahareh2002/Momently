@@ -32,10 +32,16 @@ export function renderShowEvents (events){
                 <p  class="border px-3 py-1 rounded-xl text-sage border-sage bg-sage-light my-2 md:w-[25%] text-center">${event?.catgoryEvent}</p>
                 <div class="flex justify-between items-center">
                     <p class="text-gray-500">${event?.detailsEvent}</p>
-                    <button  class="editEventBtn flex text-sm bg-forest text-white p-2 rounded-lg cursor-pointer">
-                        <i data-lucide="pencil" class="w-4 mr-2"></i>
-                        <span>Edit</span>
-                    </button>
+                    <div>
+                        <button  class="editEventBtn flex text-sm bg-forest text-white p-2 px-4 rounded-lg cursor-pointer">
+                            <i data-lucide="pencil" class="w-4 mr-2"></i>
+                            <span>Edit</span>
+                        </button>
+                        <button  class="deleteEventBtn flex text-sm bg-red-700 mt-2 text-white p-2 rounded-lg cursor-pointer">
+                            <i data-lucide="x" class="w-4 mr-2"></i>
+                            <span>delete</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
