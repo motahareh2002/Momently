@@ -30,15 +30,15 @@ export function renderSiderbar() {
                 <i data-lucide="calendar-clock"></i>
                 <span>Events</span>
             </a>
-            <a href="#dashboard" class="flex items-center gap-3 py-5">
+            <a href="#focusTimer" class="flex items-center gap-3 py-5">
                 <i data-lucide="timer"></i>
                 <span>Focus Timer</span>
             </a>
-            <a href="#dashboard" class="flex items-center gap-3 py-5">
+            <a href="#" class="flex items-center gap-3 py-5">
                 <i data-lucide="chart-no-axes-column-increasing"></i>
                 <span>Progress</span>
             </a>
-            <a href="#dashboard" class="flex items-center gap-3 py-5">
+            <a href="#" class="flex items-center gap-3 py-5">
                 <i data-lucide="settings"></i>
                 <span>Setting</span>
             </a>

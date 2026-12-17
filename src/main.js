@@ -6,7 +6,7 @@ import { renderAllTasks, initAllTasks } from "./pages/AllTasks";
 import { renderDashboardContent, initDashboard } from "./pages/dashboard";
 import { renderEvents, initEvents } from "./pages/events";
 import { renderDefaultPages } from "./components/defaultPages";
-
+import { renderFocusTimer,initFocusTimer } from "./pages/focusTimer";
 // Render default layout
 document.querySelector("#app").innerHTML = renderDefaultPages();
 
@@ -46,11 +46,16 @@ function showEvents(){
 }
 
 
+function showFocusTimer(){ 
+  pageContent.innerHTML = renderFocusTimer();
 
+  createIcons({ icons });
+  initFocusTimer();
+}
 
 // Initial page
-// showDashboard(); 
-showEvents()
+// showDashboard();  
+showFocusTimer()
 // Handle navigation and sidebar
 document.addEventListener("click", (e) => {
   // Sidebar toggle
@@ -86,6 +91,10 @@ document.addEventListener("click", (e) => {
   if (href === "#events") {
     e.preventDefault();
     showEvents();
+  }
+  if (href === "#focusTimer") {
+    e.preventDefault();
+    showFocusTimer()
   }
 });
 
